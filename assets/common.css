@@ -1,0 +1,360 @@
+:root {
+  /* #FC642D Coral-Orange Harmonized Palette (16° hue family):
+     --o-brand = signature #FC642D coral-orange (borders, accents, charts, rings, navbar glow)
+     --o1      = AA-compliant coral-orange text & button anchor (4.98:1 on white)
+     --o-dark  = deep coral-espresso hover/pressed & micro-text on tints (7.90:1 on white)
+     --thaiqr-navy = #113566 official Thai QR Payment header navy
+     --thaiqr-cyan = #00a6e6 official PromptPay cyan accent */
+  --o-brand: #fc642d;
+  --o1: #cc3c0a;
+  --o2: #fc642d;
+  --o-bright: #fc642d;
+  --o-dark: #992804;
+  --o-soft: #fff5f0;
+  --o-pastel: #ffe6dc;
+  --o-border: #fdcbb8;
+  --bg-page: #faf8f7;
+  --surface: #ffffff;
+  --ink: #1f1a18;
+  --ink-2: #4a413d;
+  --muted: #756a65;
+  --line: #fdcbb8;
+  --thaiqr-navy: #113566;
+  --thaiqr-blue: #003d6b;
+  --thaiqr-cyan: #00a6e6;
+  --card-shadow: 0 6px 22px rgba(252, 100, 45, 0.08);
+  --hover-shadow: 0 12px 30px rgba(252, 100, 45, 0.16);
+  --sidebar-w: 272px;
+  --font-sans: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.35rem, 2.2vw, 1.55rem);
+  --text-2xl: clamp(1.65rem, 2.8vw, 2.2rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #ffe0d4;
+  color: #7c1f03;
+}
+
+html {
+  accent-color: var(--o1);
+  caret-color: var(--o1);
+  scrollbar-width: thin;
+  scrollbar-color: var(--o-border) transparent;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--o-border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--o-brand);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  font-synthesis: style;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--ink);
+  min-height: 100vh;
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.66;
+}
+
+/* Thai-safe typography & role hierarchy for IBM Plex Sans Thai */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.44;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+p,
+li,
+label,
+td,
+th,
+.small,
+small {
+  line-height: 1.65;
+}
+
+.lh-1,
+.lh-sm {
+  line-height: 1.45 !important;
+}
+
+.text-truncate {
+  line-height: 1.62 !important;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.badge {
+  line-height: 1.42;
+  padding-top: 0.38em;
+  padding-bottom: 0.34em;
+  font-weight: 600;
+}
+
+.btn {
+  line-height: 1.5;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.2s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(252, 100, 45, 0.26);
+}
+
+.table {
+  --bs-table-border-color: rgba(253, 203, 184, 0.58);
+}
+
+.table > thead > tr > th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--o-border);
+  padding-top: 10px;
+  padding-bottom: 9px;
+  white-space: nowrap;
+}
+
+.table > tbody > tr > td {
+  vertical-align: middle;
+}
+
+.form-control,
+.form-select {
+  border-color: var(--o-border);
+  border-radius: 10px !important;
+  padding: 10px 14px 9px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.form-control-sm,
+.form-select-sm {
+  padding: 7px 12px 6px;
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--o-brand);
+  box-shadow: 0 0 0 3px rgba(252, 100, 45, 0.18);
+}
+
+.form-control::placeholder,
+input::placeholder {
+  color: #57534e;
+  opacity: 1;
+}
+
+.btn-o {
+  background-color: var(--o1);
+  background-image: linear-gradient(180deg, #d6410d 0%, #c43808 100%);
+  color: #ffffff;
+  border: 1.5px solid #c43808;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 9px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(252, 100, 45, 0.22);
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+}
+
+.btn-o:hover,
+.btn-o:focus-visible {
+  background-color: var(--o-dark);
+  background-image: linear-gradient(180deg, #b83307 0%, #992804 100%);
+  border-color: #7c1f03;
+  color: #ffffff;
+  box-shadow: 0 0 0 3.5px rgba(252, 100, 45, 0.28), 0 6px 16px rgba(252, 100, 45, 0.24);
+  transform: translateY(-1px);
+}
+
+.btn-o:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-o:disabled,
+.btn-o.disabled {
+  background: #e7e5e4;
+  border-color: #d6d3d1;
+  color: #57534e;
+  opacity: 1;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Page Entry Loading Screen & Top Route Progress Bar */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.page-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-loader-spinner {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3.5px solid var(--o-pastel);
+  border-top-color: var(--o-brand);
+  animation: dcLoaderSpin 0.8s linear infinite;
+}
+
+.page-loader-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 3px;
+  box-shadow: 0 4px 12px rgba(204, 60, 10, 0.12);
+}
+
+.page-loader-title {
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.page-loader-sub {
+  font-size: 0.86rem;
+  color: var(--ink-2);
+  margin-top: -8px;
+}
+
+.page-loader-bar {
+  width: 168px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--o-pastel);
+  overflow: hidden;
+}
+
+.page-loader-bar-fill {
+  width: 45%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--o1), var(--o2));
+  animation: dcLoaderSlide 1s ease-in-out infinite;
+}
+
+.top-route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  z-index: 3001;
+  background: linear-gradient(90deg, var(--o2), #fde68a, var(--o1));
+  opacity: 0;
+  pointer-events: none;
+  transition: width 0.35s ease, opacity 0.2s ease;
+}
+
+.top-route-progress.is-active {
+  width: 82%;
+  opacity: 1;
+}
+
+@keyframes dcLoaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dcLoaderSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader {
+    transition: none;
+  }
+  .page-loader-ring,
+  .page-loader-bar-fill {
+    animation: none !important;
+  }
+}

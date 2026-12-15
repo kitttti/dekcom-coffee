@@ -1,0 +1,10 @@
+{
+  "files": [
+    "includes/layout.php",
+    "includes/backoffice_layout.php",
+    "includes/modules/login_view.php"
+  ],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}

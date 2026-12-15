@@ -1,0 +1,9 @@
+# Private environment secrets & API keys
+.env
+.env.*
+!.env.example
+
+# Runtime-generated and customer-sensitive files
+storage/last_sync
+storage/slips/*
+!storage/slips/.gitkeep
